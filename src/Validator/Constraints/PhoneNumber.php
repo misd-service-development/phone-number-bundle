@@ -60,12 +60,12 @@ class PhoneNumber extends Constraint
      */
     #[HasNamedArguments]
     public function __construct(
-        ?int $format = null,
-        string|array|null $type = null,
-        ?string $defaultRegion = null,
-        ?string $regionPath = null,
-        ?string $message = null,
-        ?array $groups = null,
+        int $format = null,
+        string|array $type = null,
+        string $defaultRegion = null,
+        string $regionPath = null,
+        string $message = null,
+        array $groups = null,
         $payload = null,
         array $options = []
     ) {

@@ -39,7 +39,7 @@ class PhoneNumberValidator extends ConstraintValidator
     private int $format;
 
     public function __construct(
-        ?PhoneNumberUtil $phoneUtil = null,
+        PhoneNumberUtil $phoneUtil = null,
         string $defaultRegion = PhoneNumberUtil::UNKNOWN_REGION,
         int $format = PhoneNumberFormat::INTERNATIONAL
     ) {
@@ -144,7 +144,7 @@ class PhoneNumberValidator extends ConstraintValidator
             try {
                 $defaultRegion = $this->getPropertyAccessor()->getValue($object, $path);
             } catch (NoSuchPropertyException $e) {
-                throw new ConstraintDefinitionException(\sprintf('Invalid property path "%s" provided to "%s" constraint: ', $path, get_debug_type($constraint)).$e->getMessage(), 0, $e);
+                throw new ConstraintDefinitionException(sprintf('Invalid property path "%s" provided to "%s" constraint: ', $path, get_debug_type($constraint)).$e->getMessage(), 0, $e);
             }
         }
 
